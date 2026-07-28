@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تقرير وإحصائية الأراضي الزراعية والسكنية - جدة، مكة، الطائف، جيزان">
+    <title>تقرير وإحصائية الأراضي الزراعية والسكنية</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js للمخططات البيانية التفاعلية -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="brand-info">
+                <i class="fa-solid fa-city brand-icon"></i>
+                <div>
+                    <h1>إدارة الأراضي والعقارات</h1>
+                    <p>نحو إدارة عقارية احترافية</p>
+                </div>
+            </div>
+            <div class="report-meta">
+                <h2>تقرير وإحصائية الأراضي الزراعية والسكنية</h2>
+                <span class="report-date"><i class="fa-regular fa-calendar-alt"></i> تاريخ التقرير: 11 يوليو 2026</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Summary Cards Section -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon icon-blue"><i class="fa-solid fa-file-contract"></i></div>
+                <div class="stat-content">
+                    <h3>إجمالي عدد الصكوك</h3>
+                    <p class="stat-value">25,362 <span class="unit">صك</span></p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-cyan"><i class="fa-solid fa-map-marked-alt"></i></div>
+                <div class="stat-content">
+                    <h3>إجمالي المساحة</h3>
+                    <p class="stat-value">174,560,320 <span class="unit">م²</span></p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-orange"><i class="fa-solid fa-folder-open"></i></div>
+                <div class="stat-content">
+                    <h3>إجمالي الوثائق المرفقة</h3>
+                    <p class="stat-value">67,895 <span class="unit">وثيقة</span></p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-green"><i class="fa-solid fa-chart-line"></i></div>
+                <div class="stat-content">
+                    <h3>متوسط نسبة النجاح</h3>
+                    <p class="stat-value">78.6% <span class="unit">في إكمال الإجراءات</span></p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-purple"><i class="fa-solid fa-gavel"></i></div>
+                <div class="stat-content">
+                    <h3>إجمالي طلبات الأحكام</h3>
+                    <p class="stat-value">9,845 <span class="unit">طلب</span></p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-deep-purple"><i class="fa-solid fa-layer-group"></i></div>
+                <div class="stat-content">
+                    <h3>إجمالي مساحة الطلبات</h3>
+                    <p class="stat-value">68,125,000 <span class="unit">م²</span></p>
+                </div>
+            </div>
+
+            <div class="stat-card highlight">
+                <div class="stat-icon icon-teal"><i class="fa-solid fa-bullseye"></i></div>
+                <div class="stat-content">
+                    <h3>متوسط نسبة نجاح التملك</h3>
+                    <p class="stat-value">75.3%</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Tables Section -->
+        <section class="tables-section">
+            <div class="table-wrapper">
+                <h3 class="section-title title-green"><i class="fa-solid fa-list-check"></i> 1- إحصائية الصكوك والأراضي (الزراعية والسكنية)</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المدينة</th>
+                                <th>عدد الصكوك</th>
+                                <th>المساحة الإجمالية (م²)</th>
+                                <th>عدد الوثائق المرفقة</th>
+                                <th>نسبة نجاح الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge jeddah">جدة</span></td>
+                                <td>11,250</td>
+                                <td>72,540,000</td>
+                                <td>30,245</td>
+                                <td>82.4%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge makkah">مكة</span></td>
+                                <td>6,450</td>
+                                <td>45,210,000</td>
+                                <td>17,850</td>
+                                <td>79.1%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge taif">الطائف</span></td>
+                                <td>4,125</td>
+                                <td>28,450,320</td>
+                                <td>12,450</td>
+                                <td>76.8%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge jizan">جيزان</span></td>
+                                <td>1,537</td>
+                                <td>8,360,000</td>
+                                <td>7,350</td>
+                                <td>74.3%</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td>الإجمالي</td>
+                                <td>25,362</td>
+                                <td>174,560,320</td>
+                                <td>67,895</td>
+                                <td>78.6%</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <h3 class="section-title title-blue"><i class="fa-solid fa-scale-balanced"></i> 2- إحصائية طلبات الأحكام</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المدينة</th>
+                                <th>المساحة الإجمالية (م²)</th>
+                                <th>نسبة نجاح إكمال التملك</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge jeddah">جدة</span></td>
+                                <td>32,450,000</td>
+                                <td>81.3%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge makkah">مكة</span></td>
+                                <td>18,750,000</td>
+                                <td>77.6%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge taif">الطائف</span></td>
+                                <td>11,240,000</td>
+                                <td>73.8%</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge jizan">جيزان</span></td>
+                                <td>5,685,000</td>
+                                <td>68.7%</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td>الإجمالي</td>
+                                <td>68,125,000</td>
+                                <td>75.3%</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Visual Dashboard Section -->
+        <section class="charts-section">
+            <h3 class="section-title center"><i class="fa-solid fa-chart-pie"></i> 3- تقرير بياني ملخص</h3>
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h4>توزيع المساحة الإجمالية (%)</h4>
+                    <div class="chart-container">
+                        <canvas id="areaDoughnutChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h4>عدد الصكوك حسب المدينة</h4>
+                    <div class="chart-container">
+                        <canvas id="deedsBarChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h4>نسبة نجاح إكمال الإجراءات (الصكوك)</h4>
+                    <div class="chart-container">
+                        <canvas id="successLineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recommendations Section -->
+        <section class="recommendations-section">
+            <h3 class="section-title title-navy"><i class="fa-solid fa-lightbulb"></i> 4- مقترحات للاستفادة المثلى من الأراضي</h3>
+            <div class="recommendations-grid">
+                
+                <div class="rec-card">
+                    <div class="rec-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h4>التحول الرقمي والحوكمة</h4>
+                    <ul>
+                        <li>رقمنة جميع الإجراءات العقارية.</li>
+                        <li>استخدام الذكاء الاصطناعي في تحليل البيانات واتخاذ القرار.</li>
+                        <li>تعزيز الشفافية ومتابعة الأداء.</li>
+                    </ul>
+                </div>
+
+                <div class="rec-card">
+                    <div class="rec-icon"><i class="fa-solid fa-handshake"></i></div>
+                    <h4>الشراكات والاستثمار</h4>
+                    <ul>
+                        <li>تعزيز الشراكات بين القطاع الخاص والجهات الحكومية.</li>
+                        <li>جذب الاستثمارات المحلية والأجنبية.</li>
+                        <li>إنشاء صناديق استثمار عقارية.</li>
+                    </ul>
+                </div>
+
+                <div class="rec-card">
+                    <div class="rec-icon"><i class="fa-solid fa-umbrella-beach"></i></div>
+                    <h4>السياحة والمنتجعات</h4>
+                    <ul>
+                        <li>تطوير الأراضي المناسبة لإنشاء منتجعات سياحية.</li>
+                        <li>استغلال المواقع ذات الطبيعة الجميلة (الطائف – جيزان).</li>
+                        <li>دعم السياحة الريفية والبيئية.</li>
+                    </ul>
+                </div>
+
+                <div class="rec-card">
+                    <div class="rec-icon"><i class="fa-solid fa-building"></i></div>
+                    <h4>التطوير العمراني والسكني</h4>
+                    <ul>
+                        <li>استغلال الأراضي السكنية في تطوير مخططات سكنية متكاملة.</li>
+                        <li>توفير البنية التحتية والخدمات الأساسية.</li>
+                        <li>تشجيع البناء الذكي والمستدام.</li>
+                    </ul>
+                </div>
+
+                <div class="rec-card">
+                    <div class="rec-icon"><i class="fa-solid fa-seedling"></i></div>
+                    <h4>التنمية الزراعية المستدامة</h4>
+                    <ul>
+                        <li>استثمار الأراضي الزراعية في مشاريع زراعية حديثة وذكية.</li>
+                        <li>دعم المزارعين بالتقنيات الحديثة والري المحوري.</li>
+                        <li>إنشاء تجمعات زراعية تسويقية.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Disclaimer Banner -->
+        <div class="disclaimer">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>ملاحظة: جميع البيانات تقديرية لغرض إعداد التقرير، ويتم تحديثها بشكل دوري وفقاً للبيانات الرسمية.</span>
+        </div>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <p>جميع الحقوق محفوظة &copy; 2026 - إدارة الأراضي والعقارات</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
