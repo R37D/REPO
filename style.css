@@ -8,6 +8,7 @@
     --card-bg: #ffffff;
     --border-color: #e2e8f0;
     --text-color: #334155;
+    --danger-red: #ef4444;
     
     /* City Accent Colors */
     --color-jeddah: #10b981;
@@ -27,7 +28,11 @@ body {
     background-color: var(--bg-light);
     color: var(--text-color);
     line-height: 1.6;
-    overflow-x: hidden; /* لمنع أي شريط تمرير أفقي غير مرغوب فيه */
+    overflow-x: hidden;
+}
+
+body.locked-body {
+    overflow: hidden; /* منع التمرير أثناء ظهور القفل */
 }
 
 .container {
@@ -35,6 +40,157 @@ body {
     margin: 0 auto;
     padding: 0 16px;
     width: 100%;
+}
+
+/* ==========================================
+   Lock Screen Overlay Styles
+   ========================================== */
+.lock-screen-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.lock-screen-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.lock-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    padding: 32px 28px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: lockCardAppear 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes lockCardAppear {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.lock-icon-wrapper {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #0a6b4a, #10b981);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 2rem;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+}
+
+.lock-card h2 {
+    color: var(--dark-navy);
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.lock-card p {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+}
+
+.password-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.password-input-group .input-icon {
+    position: absolute;
+    right: 14px;
+    color: #94a3b8;
+    font-size: 1.1rem;
+}
+
+.password-input-group input {
+    width: 100%;
+    padding: 14px 44px 14px 44px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.password-input-group input:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 4px rgba(10, 107, 74, 0.15);
+}
+
+.toggle-password {
+    position: absolute;
+    left: 12px;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 4px;
+    transition: color 0.2s;
+}
+
+.toggle-password:hover {
+    color: var(--dark-navy);
+}
+
+.error-message {
+    color: var(--danger-red);
+    font-size: 0.85rem;
+    font-weight: 700;
+    min-height: 24px;
+    margin-bottom: 12px;
+    text-align: right;
+}
+
+.login-btn {
+    width: 100%;
+    background: var(--dark-navy);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.login-btn:hover {
+    background: #1e293b;
+}
+
+.login-btn:active {
+    transform: scale(0.98);
 }
 
 /* ==========================================
@@ -79,11 +235,14 @@ body {
 
 .report-meta {
     text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
 }
 
 .report-meta h2 {
     font-size: 1.2rem;
-    margin-bottom: 6px;
 }
 
 .report-date {
@@ -94,12 +253,28 @@ body {
     display: inline-block;
 }
 
+.logout-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s;
+    margin-top: 4px;
+}
+
+.logout-btn:hover {
+    background: rgba(239, 68, 68, 0.8);
+}
+
 /* ==========================================
    Stats Grid
    ========================================== */
 .stats-grid {
     display: grid;
-    /* تحسين التجاوب عبر السماح بالتقلص لـ 100% بدلاً من العرض الثابت */
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
     gap: 16px;
     margin: 24px 0;
@@ -210,14 +385,14 @@ body {
 .table-responsive {
     width: 100%;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch; /* تمرير ناعم في آيفون */
+    -webkit-overflow-scrolling: touch;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
     text-align: right;
-    white-space: nowrap; /* الحفاظ على ترتيب الأعمدة داخل التمرير الأفقي للجوال */
+    white-space: nowrap;
 }
 
 th, td {
@@ -375,17 +550,14 @@ tfoot td {
 }
 
 /* ==========================================
-   Media Queries (Responsive Breakpoints)
+   Responsive Breakpoints
    ========================================== */
-
-/* أجهزة الآيباد والشاشات المتوسطة */
 @media (max-width: 992px) {
     .tables-section {
         grid-template-columns: 1fr;
     }
 }
 
-/* أجهزة الجوال الهواتف الذكية */
 @media (max-width: 768px) {
     .header-container {
         flex-direction: column;
@@ -398,6 +570,7 @@ tfoot td {
         width: 100%;
         border-top: 1px solid rgba(255,255,255,0.1);
         padding-top: 10px;
+        align-items: flex-start;
     }
 
     .section-title {
@@ -409,7 +582,6 @@ tfoot td {
     }
 }
 
-/* الشاشات الصغيرة جداً (أقل من 480px) */
 @media (max-width: 480px) {
     .container {
         padding: 0 12px;

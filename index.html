@@ -11,7 +11,35 @@
     <!-- Chart.js للمخططات البيانية التفاعلية -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body>
+<body class="locked-body">
+
+    <!-- شاشة الحماية وقفل الدخول -->
+    <div id="lockScreen" class="lock-screen-overlay">
+        <div class="lock-card">
+            <div class="lock-icon-wrapper">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h2>منطقة محمية</h2>
+            <p>يرجى إدخال كلمة المرور للوصول إلى تقرير إدارة الأراضي والعقارات</p>
+            
+            <form id="loginForm" onsubmit="return false;">
+                <div class="password-input-group">
+                    <i class="fa-solid fa-key input-icon"></i>
+                    <input type="password" id="passwordInput" placeholder="أدخل كلمة المرور" autocomplete="current-password" required>
+                    <button type="button" id="togglePasswordBtn" class="toggle-password" title="إظهار/إخفاء كلمة المرور">
+                        <i class="fa-regular fa-eye" id="toggleEyeIcon"></i>
+                    </button>
+                </div>
+                
+                <div id="errorMessage" class="error-message" role="alert" aria-live="polite"></div>
+                
+                <button type="submit" id="loginBtn" class="login-btn">
+                    <span>دخول النظام</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </form>
+        </div>
+    </div>
 
     <!-- Header Section -->
     <header class="main-header">
@@ -26,6 +54,7 @@
             <div class="report-meta">
                 <h2>تقرير وإحصائية الأراضي الزراعية والسكنية</h2>
                 <span class="report-date"><i class="fa-regular fa-calendar-alt"></i> تاريخ التقرير: 11 يوليو 2026</span>
+                <button id="logoutBtn" class="logout-btn" title="تسجيل الخروج"><i class="fa-solid fa-lock"></i> قفل</button>
             </div>
         </div>
     </header>
