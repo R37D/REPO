@@ -23,9 +23,9 @@
     padding: 0;
 }
 
-html, body {
+html {
     width: 100%;
-    min-height: 100vh;
+    max-width: 100%;
     overflow-x: hidden;
 }
 
@@ -34,6 +34,9 @@ body {
     background-color: var(--bg-light);
     color: var(--text-color);
     line-height: 1.6;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
     position: relative;
 }
 
@@ -47,10 +50,11 @@ body.locked-body {
     margin: 0 auto;
     padding: 0 16px;
     width: 100%;
+    box-sizing: border-box;
 }
 
 /* ==========================================
-   Lock Screen Overlay Styles (Fixed for Mobile)
+   Lock Screen Overlay Styles
    ========================================== */
 .lock-screen-overlay {
     position: fixed;
@@ -68,6 +72,7 @@ body.locked-body {
     justify-content: center;
     align-items: center;
     padding: 20px;
+    box-sizing: border-box;
     transition: opacity 0.4s ease, visibility 0.4s ease;
 }
 
@@ -370,6 +375,7 @@ body.locked-body {
     display: flex;
     align-items: center;
     gap: 10px;
+    white-space: normal;
 }
 
 .section-title.center {
@@ -382,7 +388,7 @@ body.locked-body {
 .title-navy { background-color: #1e293b; }
 
 /* ==========================================
-   Tables Section
+   Tables Section (المعدّل لإصلاح التقطيع)
    ========================================== */
 .tables-section {
     display: grid;
@@ -399,12 +405,15 @@ body.locked-body {
     border: 1px solid var(--border-color);
     box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     width: 100%;
+    max-width: 100%;
+    overflow: hidden;
 }
 
 .table-responsive {
     width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    display: block;
 }
 
 table {
@@ -412,6 +421,7 @@ table {
     border-collapse: collapse;
     text-align: right;
     white-space: nowrap;
+    min-width: 500px; /* يضمن التفاف الجدول وسلاسه التمرير دون تدمير الواجهة */
 }
 
 th, td {
@@ -597,7 +607,16 @@ tfoot td {
     }
 
     .section-title {
-        font-size: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .table-wrapper {
+        padding: 10px;
+    }
+
+    th, td {
+        padding: 8px 6px;
+        font-size: 0.8rem;
     }
 
     .chart-container {
