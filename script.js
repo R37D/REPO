@@ -1,6 +1,5 @@
 /**
  * نظام إدارة تقرير العقارات والحماية الشكليّة
- * تم تطبيق أفضل ممارسات التحكم بالحالة وإلغاء القفل السلس.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -8,7 +7,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
     // Configuration & Security Setup
     // ==========================================
-    // يمكنك تغيير كلمة المرور من هنا:
     const CORRECT_PASSWORD = "123456"; 
     const AUTH_SESSION_KEY = "estate_report_auth_token";
 
@@ -21,26 +19,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const toggleEyeIcon = document.getElementById('toggleEyeIcon');
     const logoutBtn = document.getElementById('logoutBtn');
 
-    // Track Chart Instances to avoid memory leaks or duplicate renders
     let chartsInitialized = false;
 
     // ==========================================
     // Auth & Lock Screen Logic
     // ==========================================
 
-    // التحقق من حالة الجلسة عند التحميل
     checkAuthSession();
 
     function checkAuthSession() {
         const isAuthenticated = sessionStorage.getItem(AUTH_SESSION_KEY);
         if (isAuthenticated === "true") {
-            unlockDashboard(false); // فتح بدون أنيميشن بطيء
+            unlockDashboard(false);
         } else {
             lockDashboard();
         }
     }
 
-    // إرسال نموذج التحقق
     loginForm.addEventListener('submit', (e) => {
         e.preventDefault();
         validatePassword();
@@ -64,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
         errorMessage.textContent = msg;
         const lockCard = document.querySelector('.lock-card');
         lockCard.style.animation = 'none';
-        lockCard.offsetHeight; // Reflow
+        lockCard.offsetHeight; // Trigger Reflow
         lockCard.style.animation = 'shake 0.4s cubic-bezier(.36,.07,.19,.97) both';
     }
 
@@ -77,7 +72,6 @@ document.addEventListener('DOMContentLoaded', () => {
             lockScreen.style.display = 'none';
         }
 
-        // تهيئة الرسومات البيانية فقط بعد فتح الشاشة لضمان أبعاد Canvas الصحيحة
         if (!chartsInitialized) {
             initCharts();
             chartsInitialized = true;
@@ -94,7 +88,6 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => passwordInput.focus(), 100);
     }
 
-    // إظهار / إخفاء كلمة المرور
     togglePasswordBtn.addEventListener('click', () => {
         const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
         passwordInput.setAttribute('type', type);
@@ -108,7 +101,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // تسجيل الخروج / إعادة القفل
     if (logoutBtn) {
         logoutBtn.addEventListener('click', () => {
             lockDashboard();
